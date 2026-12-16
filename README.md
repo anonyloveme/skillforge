@@ -1,6 +1,5 @@
 # SkillForge
 
-[![Validate skills](https://github.com/anonyloveme/skillforge/actions/workflows/validate.yml/badge.svg)](https://github.com/anonyloveme/skillforge/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/anonyloveme/skillforge)](https://github.com/anonyloveme/skillforge/releases)
 
@@ -61,7 +60,7 @@ is still largely an act of trust. SkillForge makes it an act of verification.
    skills ([registry/index.json](registry/index.json)), growing toward a
    searchable site with "validated" badges.
 5. **Curated seed collection** — real skills, maintained and used in production
-   workflows, each shipped with a manifest and passing the validator in CI.
+   workflows, each shipped with a manifest and passing the validator.
    See [skills/](skills/).
 
 ## How SkillForge is different
@@ -89,7 +88,7 @@ is still largely an act of trust. SkillForge makes it an act of verification.
 | Manifest spec v0.1 | ✅ Shipped ([docs/manifest-spec.md](docs/manifest-spec.md)) |
 | Validator CLI | ✅ Shipped, zero dependencies, 12 unit tests |
 | GitHub Action workflow | 🟡 Ready in [docs/ci-validate.yml](docs/ci-validate.yml); enabling in `.github/workflows/` is in progress |
-| Seed collection (10 skills) | ✅ Shipped, all passing validation in CI |
+| Seed collection (10 skills) | ✅ Shipped, all passing the validator |
 | Registry index (`registry/index.json`) | ✅ Shipped (static JSON) |
 | Registry site + search + per-skill badges | 🔜 Planned (v0.2.0) |
 | Eval harness with golden tasks | 🔜 Planned (v0.2.0) |
@@ -204,7 +203,7 @@ against them — they are **not** current numbers.
 Skill submissions, security-rule proposals, docs and translations are all
 welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [good first issues](https://github.com/anonyloveme/skillforge/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
-Every submitted skill must pass the validator in CI and declare its permissions
+Every submitted skill must pass the validator and declare its permissions
 and provenance in a manifest.
 
 ## License
