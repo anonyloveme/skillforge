@@ -15,6 +15,7 @@ capabilities without trusting a random prompt file.**
 
 - [The problem](#the-problem)
 - [What SkillForge is](#what-skillforge-is)
+- [How SkillForge is different](#how-skillforge-is-different)
 - [Component status](#component-status)
 - [Quickstart](#quickstart)
 - [See it catch a dangerous skill](#see-it-catch-a-dangerous-skill)
@@ -25,9 +26,13 @@ capabilities without trusting a random prompt file.**
 
 ## The problem
 
-Agent Skills are spreading across every coding agent — Codex, Qoder, Claude,
-Gemini and others all load `SKILL.md`-style capability files. But there is no
-open verification layer. A downloaded skill can quietly contain:
+Installing a stranger's skill means running a stranger's prompt — and often a
+stranger's scripts — on your machine, inside an agent that can read your files,
+run shell commands and call the network. Agent Skills are spreading across
+every coding agent — Codex, Qoder, Claude, Gemini and others all load
+`SKILL.md`-style capability files — yet the `SKILL.md` convention defines the
+*format* of a skill, not how anyone *verifies* one. A downloaded skill can
+quietly contain:
 
 - **Prompt injection** — instructions that override the user's or the system's intent;
 - **Destructive commands** — shell snippets that delete, overwrite or reconfigure;
@@ -35,8 +40,10 @@ open verification layer. A downloaded skill can quietly contain:
 - **Hidden incompatibility** — a skill written for one agent that silently
   misbehaves on another.
 
-Today, installing a skill is an act of trust. SkillForge makes it an act of
-verification.
+Registries and scanners for agent skills exist, and they help. But discovery
+at scale is not the same as trust: crawling millions of unverified skills
+tells you what exists, not what is safe to install. Today, installing a skill
+is still largely an act of trust. SkillForge makes it an act of verification.
 
 ## What SkillForge is
 
@@ -56,6 +63,24 @@ verification.
 5. **Curated seed collection** — real skills, maintained and used in production
    workflows, each shipped with a manifest and passing the validator in CI.
    See [skills/](skills/).
+
+## How SkillForge is different
+
+- **Curated and human-reviewed, not crawled.** Every skill in the registry
+  passes the automated validator *and* maintainer review, with the verdict
+  public in git history. Small and verified beats huge and unknown.
+- **Authorization-first.** Each skill declares its permissions
+  (filesystem / network / shell) in a manifest *before* you install it, and CI
+  blocks skills whose instructions exceed what they declared.
+- **Beyond static scanning.** The roadmap adds golden-task evals and
+  cross-agent compatibility reports (Codex / Qoder / Claude) — a skill should
+  not only be safe, it should demonstrably work.
+- **Bilingual EN/VI from day one**, built for the Vietnamese and Southeast
+  Asian developer community that uses agents heavily but has little
+  infrastructure in its own language.
+- **Offline, no account, no tracking.** The validator is a single
+  zero-dependency Python file that drops into any repository's CI; the
+  registry is static JSON in git — diffable, forkable, auditable by anyone.
 
 ## Component status
 
