@@ -1,0 +1,24 @@
+{
+  "name": "brainstorming",
+  "version": "1.0.0",
+  "description": "Explore user intent, requirements and design before any creative or building work; present a design and get approval before implementation.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "write",
+    "network": "none",
+    "shell": "run"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Curated from the maintainer's working skill library; process adapted from the Superpowers skill collection (MIT).",
+    "upstream_url": "https://github.com/obra/superpowers"
+  },
+  "entry": "SKILL.md"
+}

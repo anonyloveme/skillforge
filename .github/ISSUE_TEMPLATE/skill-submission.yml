@@ -1,0 +1,48 @@
+name: Skill submission
+description: Propose a new skill for the SkillForge registry
+title: "[skill] "
+labels: ["skill-submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Skill name (kebab-case)
+      placeholder: my-skill-name
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What does it do, and when should an agent use it?
+    validations:
+      required: true
+  - type: dropdown
+    id: permissions
+    attributes:
+      label: Maximum permissions it needs
+      options:
+        - "none (pure instructions)"
+        - "filesystem read"
+        - "filesystem write"
+        - "network"
+        - "shell"
+    validations:
+      required: true
+  - type: textarea
+    id: provenance
+    attributes:
+      label: Provenance and license
+      description: Original work, adaptation, or curation? Credit upstream authors and state the license.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: The validator passes locally (python3 tools/skillforge_validate.py skills/<name>)
+          required: true
+        - label: No secrets, personal data, or customer data in the skill
+          required: true
+        - label: No CAPTCHA/auth/bot-detection bypass instructions
+          required: true

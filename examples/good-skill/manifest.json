@@ -1,0 +1,23 @@
+{
+  "name": "good-skill",
+  "version": "1.0.0",
+  "description": "Example of a well-formed, least-privilege skill that passes the SkillForge validator.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "none",
+    "network": "none",
+    "shell": "none"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Original example written for SkillForge documentation."
+  },
+  "entry": "SKILL.md"
+}

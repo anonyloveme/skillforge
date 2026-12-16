@@ -1,0 +1,24 @@
+{
+  "name": "receiving-code-review",
+  "version": "1.0.0",
+  "description": "Receive code-review feedback with technical rigor: verify each point before implementing, no performative agreement.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "read",
+    "network": "none",
+    "shell": "run"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Curated from the maintainer's working skill library; process adapted from the Superpowers skill collection (MIT).",
+    "upstream_url": "https://github.com/obra/superpowers"
+  },
+  "entry": "SKILL.md"
+}

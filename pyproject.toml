@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillforge"
+version = "0.1.0"
+description = "Safety-first open registry, validator and CI toolkit for Agent Skills (SKILL.md) and MCP tools"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Nguyen Hoang Anh" }]
+keywords = ["agent-skills", "ai-agents", "mcp", "security", "validator", "codex", "claude", "qoder"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.urls]
+Homepage = "https://github.com/anonyloveme/skillforge"
+Repository = "https://github.com/anonyloveme/skillforge"
+Issues = "https://github.com/anonyloveme/skillforge/issues"
+
+[project.scripts]
+skillforge = "skillforge_validate:main"
+
+[tool.setuptools]
+py-modules = ["skillforge_validate"]
+
+[tool.setuptools.package-dir]
+"" = "tools"

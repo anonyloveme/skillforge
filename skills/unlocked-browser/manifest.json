@@ -1,0 +1,24 @@
+{
+  "name": "unlocked-browser",
+  "version": "1.0.0",
+  "description": "Authorization-first browser automation guidance: confirm scope, prefer APIs, human handoff for CAPTCHA and security checks, never bypass bot detection or auth.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "write",
+    "network": "write",
+    "shell": "run"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Adapted by the maintainer from the upstream repository credited in SKILL.md, reframed as authorization-first automation with explicit no-bypass rules.",
+    "upstream_url": "https://github.com/Git-FED/Unlocked-broswer-for-MuseAi"
+  },
+  "entry": "SKILL.md"
+}

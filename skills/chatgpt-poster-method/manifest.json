@@ -1,0 +1,23 @@
+{
+  "name": "chatgpt-poster-method",
+  "version": "1.0.0",
+  "description": "Structured mega-prompt method for AI image posters: role and format first, faithful reference-photo rules, exact-text discipline, then small follow-up fixes.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "none",
+    "network": "none",
+    "shell": "none"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Curated and adapted by the maintainer from public prompt-engineering sources credited at the top of SKILL.md; product-specific examples generalized."
+  },
+  "entry": "SKILL.md"
+}

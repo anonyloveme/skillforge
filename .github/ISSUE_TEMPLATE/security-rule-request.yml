@@ -1,0 +1,24 @@
+name: Security rule request
+description: Propose a dangerous pattern the validator should flag
+title: "[rule] "
+labels: ["security", "help wanted"]
+body:
+  - type: textarea
+    id: pattern
+    attributes:
+      label: The dangerous pattern
+      description: Describe the instruction/command pattern and why it is dangerous in a skill.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example that should be flagged
+      description: A short snippet (redact any real secrets) the validator should reject.
+    validations:
+      required: true
+  - type: textarea
+    id: false-positives
+    attributes:
+      label: Legitimate uses / false-positive risk
+      description: When would a good skill contain something similar?

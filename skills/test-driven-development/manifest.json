@@ -1,0 +1,24 @@
+{
+  "name": "test-driven-development",
+  "version": "1.0.0",
+  "description": "Red-green-refactor discipline: write the failing test first, watch it fail, then write minimal code to pass.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "write",
+    "network": "none",
+    "shell": "run"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Curated from the maintainer's working skill library; process adapted from the Superpowers skill collection (MIT).",
+    "upstream_url": "https://github.com/obra/superpowers"
+  },
+  "entry": "SKILL.md"
+}

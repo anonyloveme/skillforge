@@ -1,0 +1,208 @@
+{
+  "registry": "skillforge",
+  "spec_version": "0.1",
+  "updated": "2026-12-16",
+  "note": "Every listed skill ships a manifest and passes the SkillForge validator in CI. 'validated' means no known dangerous patterns were found by static scanning; always read a skill before installing it.",
+  "skills": [
+    {
+      "name": "brainstorming",
+      "version": "1.0.0",
+      "description": "Explore user intent, requirements and design before any creative or building work; present a design and get approval before implementation.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "write",
+        "network": "none",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/brainstorming",
+      "status": "validated"
+    },
+    {
+      "name": "chatgpt-poster-method",
+      "version": "1.0.0",
+      "description": "Structured mega-prompt method for AI image posters: role and format first, faithful reference-photo rules, exact-text discipline, then small follow-up fixes.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "none",
+        "network": "none",
+        "shell": "none"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/chatgpt-poster-method",
+      "status": "validated"
+    },
+    {
+      "name": "elite-poster-studio",
+      "version": "1.0.0",
+      "description": "Creative-director workflow for poster and ad design: per-product visual language, protected product photos, exact-text discipline and typography QC.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "none",
+        "network": "none",
+        "shell": "none"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/elite-poster-studio",
+      "status": "validated"
+    },
+    {
+      "name": "muse-video-editor",
+      "version": "1.0.0",
+      "description": "Cut, caption and assemble vertical short-form video with ffmpeg: probe inputs, 1080x1920 H.264/AAC output, burned-in captions.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "write",
+        "network": "none",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/muse-video-editor",
+      "status": "validated"
+    },
+    {
+      "name": "receiving-code-review",
+      "version": "1.0.0",
+      "description": "Receive code-review feedback with technical rigor: verify each point before implementing, no performative agreement.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "read",
+        "network": "none",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/receiving-code-review",
+      "status": "validated"
+    },
+    {
+      "name": "systematic-debugging",
+      "version": "1.0.0",
+      "description": "Root-cause-first debugging: reproduce, gather evidence and form a hypothesis before proposing any fix.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "read",
+        "network": "none",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/systematic-debugging",
+      "status": "validated"
+    },
+    {
+      "name": "test-driven-development",
+      "version": "1.0.0",
+      "description": "Red-green-refactor discipline: write the failing test first, watch it fail, then write minimal code to pass.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "write",
+        "network": "none",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/test-driven-development",
+      "status": "validated"
+    },
+    {
+      "name": "unlocked-browser",
+      "version": "1.0.0",
+      "description": "Authorization-first browser automation guidance: confirm scope, prefer APIs, human handoff for CAPTCHA and security checks, never bypass bot detection or auth.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "write",
+        "network": "write",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/unlocked-browser",
+      "status": "validated"
+    },
+    {
+      "name": "verification-before-completion",
+      "version": "1.0.0",
+      "description": "Evidence before claims: run verification commands and confirm output before claiming work is complete, fixed or passing.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "read",
+        "network": "none",
+        "shell": "run"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/verification-before-completion",
+      "status": "validated"
+    },
+    {
+      "name": "writing-plans",
+      "version": "1.0.0",
+      "description": "Turn a spec into a bite-sized implementation plan with exact files, code and test steps for an engineer with no prior context.",
+      "license": "MIT",
+      "permissions": {
+        "filesystem": "write",
+        "network": "none",
+        "shell": "none"
+      },
+      "compatible_agents": [
+        "codex",
+        "qoder",
+        "claude",
+        "gemini",
+        "generic"
+      ],
+      "path": "skills/writing-plans",
+      "status": "validated"
+    }
+  ]
+}

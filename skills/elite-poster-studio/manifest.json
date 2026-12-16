@@ -1,0 +1,23 @@
+{
+  "name": "elite-poster-studio",
+  "version": "1.0.0",
+  "description": "Creative-director workflow for poster and ad design: per-product visual language, protected product photos, exact-text discipline and typography QC.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "none",
+    "network": "none",
+    "shell": "none"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Maintainer's own poster-design workflow, generalized for public release (private brand rules removed)."
+  },
+  "entry": "SKILL.md"
+}

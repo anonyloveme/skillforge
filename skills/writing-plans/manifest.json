@@ -1,0 +1,24 @@
+{
+  "name": "writing-plans",
+  "version": "1.0.0",
+  "description": "Turn a spec into a bite-sized implementation plan with exact files, code and test steps for an engineer with no prior context.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "write",
+    "network": "none",
+    "shell": "none"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Curated from the maintainer's working skill library; process adapted from the Superpowers skill collection (MIT).",
+    "upstream_url": "https://github.com/obra/superpowers"
+  },
+  "entry": "SKILL.md"
+}

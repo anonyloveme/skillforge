@@ -1,0 +1,23 @@
+{
+  "name": "muse-video-editor",
+  "version": "1.0.0",
+  "description": "Cut, caption and assemble vertical short-form video with ffmpeg: probe inputs, 1080x1920 H.264/AAC output, burned-in captions.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "write",
+    "network": "none",
+    "shell": "run"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Maintainer's own video-editing skill, generalized paths for public release."
+  },
+  "entry": "SKILL.md"
+}

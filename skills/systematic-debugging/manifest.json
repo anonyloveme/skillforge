@@ -1,0 +1,24 @@
+{
+  "name": "systematic-debugging",
+  "version": "1.0.0",
+  "description": "Root-cause-first debugging: reproduce, gather evidence and form a hypothesis before proposing any fix.",
+  "license": "MIT",
+  "permissions": {
+    "filesystem": "read",
+    "network": "none",
+    "shell": "run"
+  },
+  "compatible_agents": [
+    "codex",
+    "qoder",
+    "claude",
+    "gemini",
+    "generic"
+  ],
+  "provenance": {
+    "author": "Nguyen Hoang Anh",
+    "source": "Curated from the maintainer's working skill library; process adapted from the Superpowers skill collection (MIT).",
+    "upstream_url": "https://github.com/obra/superpowers"
+  },
+  "entry": "SKILL.md"
+}
