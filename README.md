@@ -1,5 +1,6 @@
 # SkillForge
 
+[![Validate skills](https://github.com/anonyloveme/skillforge/actions/workflows/validate.yml/badge.svg)](https://github.com/anonyloveme/skillforge/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/anonyloveme/skillforge)](https://github.com/anonyloveme/skillforge/releases)
 
@@ -87,7 +88,7 @@ is still largely an act of trust. SkillForge makes it an act of verification.
 | --- | --- |
 | Manifest spec v0.1 | ✅ Shipped ([docs/manifest-spec.md](docs/manifest-spec.md)) |
 | Validator CLI | ✅ Shipped, zero dependencies, 12 unit tests |
-| GitHub Action workflow | 🟡 Ready in [docs/ci-validate.yml](docs/ci-validate.yml); enabling in `.github/workflows/` is in progress |
+| GitHub Action workflow | ✅ Shipped, validating all seed skills on push and PR (Python 3.11/3.12) |
 | Seed collection (10 skills) | ✅ Shipped, all passing the validator |
 | Registry index (`registry/index.json`) | ✅ Shipped (static JSON) |
 | Registry site + search + per-skill badges | 🔜 Planned (v0.2.0) |
