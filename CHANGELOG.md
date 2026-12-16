@@ -21,8 +21,9 @@ All notable changes to SkillForge are documented here. The format follows
   destructive commands, embedded secrets and exfiltration patterns; text and
   JSON output; `--strict` mode. Python standard library only.
 - Unit test suite (12 tests) covering structure, manifest and safety rules.
-- GitHub Action validating all seed skills on push and pull requests
-  (Python 3.9 and 3.12).
+- GitHub Action workflow (`docs/ci-validate.yml`, Python 3.9 and 3.12 matrix)
+  validating all seed skills on push and pull requests; activation under
+  `.github/workflows/` pending maintainer token scope.
 - Seed collection of 10 real skills, each with a manifest, all passing the
   validator in CI; listed in `registry/index.json`.
 - Examples: one compliant skill and one deliberately unsafe test fixture.

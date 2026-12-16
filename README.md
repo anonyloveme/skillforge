@@ -87,7 +87,8 @@ is still largely an act of trust. SkillForge makes it an act of verification.
 | Component | Status |
 | --- | --- |
 | Manifest spec v0.1 | ✅ Shipped ([docs/manifest-spec.md](docs/manifest-spec.md)) |
-| Validator CLI + GitHub Action | ✅ Shipped, zero dependencies, 12 unit tests |
+| Validator CLI | ✅ Shipped, zero dependencies, 12 unit tests |
+| GitHub Action workflow | 🟡 Ready in [docs/ci-validate.yml](docs/ci-validate.yml); enabling in `.github/workflows/` is in progress |
 | Seed collection (10 skills) | ✅ Shipped, all passing validation in CI |
 | Registry index (`registry/index.json`) | ✅ Shipped (static JSON) |
 | Registry site + search + per-skill badges | 🔜 Planned (v0.2.0) |
