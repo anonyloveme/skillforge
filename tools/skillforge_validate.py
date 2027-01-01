@@ -8,6 +8,7 @@ manifest.json.
 Usage:
     skillforge validate skills/*            (installed console script)
     python3 tools/skillforge_validate.py skills/*
+    python3 tools/skillforge_validate.py examples/mcp/mcp.json
 
 Exit codes: 0 = no errors, 1 = errors found (or warnings with --strict),
 2 = usage error.
@@ -15,9 +16,10 @@ Exit codes: 0 = no errors, 1 = errors found (or warnings with --strict),
 
 import argparse
 import json
-import os, json
+import os
 import re
 import sys
+from urllib.parse import parse_qsl, urlsplit
 
 __version__ = "0.1.0"
 
@@ -26,10 +28,11 @@ TEXT_EXTENSIONS = {".md", ".txt", ".json", ".yaml", ".yml", ".py", ".sh",
 MAX_FILE_BYTES = 512 * 1024
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$")
+# Ordered from least to most privilege for MCP comparisons.
 PERMISSION_VALUES = {
-    "filesystem": {"none", "read", "write"},
-    "network": {"none", "read", "write"},
-    "shell": {"none", "run"},
+    "filesystem": ("none", "read", "write"),
+    "network": ("none", "read", "write"),
+    "shell": ("none", "run"),
 }
 KNOWN_AGENTS = {"codex", "qoder", "claude", "gemini", "generic"}
 
@@ -270,6 +273,141 @@ def scan_files(skill_dir, findings):
                         findings.append(Finding(severity, rule, path, lineno, message, hint))
 
 
+CREDENTIAL_KEY = re.compile(r"(authorization|api[-_]?key|password|secret|token)$", re.I)
+REFERENCE = re.compile(r"(?:Bearer )?\$\{(?:env:)?[A-Za-z_][A-Za-z0-9_]*\}", re.I)
+
+
+def has_mcp_secret(server):
+    """Inspect common credential locations without resolving or printing values."""
+    def literal(value):
+        return isinstance(value, str) and value and not REFERENCE.fullmatch(value)
+
+    for field in ("env", "headers"):
+        entries = server.get(field)
+        if isinstance(entries, dict):
+            if any(CREDENTIAL_KEY.search(k) and literal(v) for k, v in entries.items()):
+                return True
+    args = server.get("args")
+    if isinstance(args, list):
+        for i, arg in enumerate(args):
+            if isinstance(arg, str) and arg.startswith("-"):
+                key, sep, value = arg.partition("=")
+                if not sep and i + 1 < len(args):
+                    value = args[i + 1]
+                if CREDENTIAL_KEY.search(key) and literal(value):
+                    return True
+    url = server.get("url")
+    if isinstance(url, str):
+        try:
+            parts = urlsplit(url)
+            if parts.password or any(CREDENTIAL_KEY.search(k) and literal(v)
+                                     for k, v in parse_qsl(parts.query)):
+                return True
+        except ValueError:
+            pass  # malformed endpoint is reported by the transport check
+    encoded = json.dumps(server)
+    return any(pattern.search(encoded) for rule, _, pattern, _, _ in SAFETY_RULES
+               if rule in {"SF-SEC-010", "SF-SEC-011", "SF-SEC-012", "SF-SEC-013"})
+
+
+def valid_mcp_transport(server):
+    transport = server.get("transport", server.get("type"))
+    if "type" in server and transport != server["type"]:
+        return False
+    for field in ("env", "headers"):
+        entries = server.get(field, {})
+        if not isinstance(entries, dict) or not all(isinstance(v, str) for v in entries.values()):
+            return False
+    args = server.get("args", [])
+    if not isinstance(args, list) or not all(isinstance(arg, str) for arg in args):
+        return False
+    if transport == "stdio":
+        command = server.get("command")
+        return isinstance(command, str) and command.strip() and "url" not in server
+    url = server.get("url")
+    if transport not in ("sse", "streamable-http", "http") or not isinstance(url, str):
+        return False
+    try:
+        parts = urlsplit(url)
+        return (parts.scheme in ("https", "http") and parts.hostname
+                and not any(c.isspace() for c in url) and "command" not in server
+                and parts.port != 0)
+    except ValueError:
+        return False
+
+
+def check_mcp_permissions(server, report):
+    grants = server.get("permissions")
+    tools = server["tools"]
+
+    def valid(mapping):
+        return isinstance(mapping, dict) and all(
+            key in PERMISSION_VALUES and value in PERMISSION_VALUES[key] for key, value in mapping.items())
+
+    if (not valid(grants) or grants.keys() != PERMISSION_VALUES.keys()
+            or not all(map(valid, tools.values()))):
+        report("SF-MCP-003", "Invalid server or tool permissions",
+               "Declare all three server capabilities and use only supported levels")
+        return
+    for key, levels in PERMISSION_VALUES.items():
+        needed = max(levels.index(tool.get(key, "none")) for tool in tools.values())
+        granted = levels.index(grants[key])
+        if needed > granted:
+            report("SF-MCP-004", "Tool exceeds declared %s access" % key,
+                   "Review the tool requirements and server permissions together")
+        elif needed < granted:
+            report("SF-MCP-005", "Unused %s privilege" % key,
+                   "Reduce %s to %s" % (key, levels[needed]), "warning")
+
+
+def validate_mcp(path):
+    findings = []
+
+    def unique_keys(pairs):
+        obj = dict(pairs)
+        if len(obj) != len(pairs):
+            raise ValueError("Duplicate key")
+        return obj
+
+    def report(rule, message, hint, severity="error"):
+        findings.append(Finding(severity, rule, path, 0, prefix + message, hint))
+
+    prefix = ""
+    try:
+        with open(path, "rb") as f:
+            raw = f.read(MAX_FILE_BYTES + 1)
+        if len(raw) > MAX_FILE_BYTES:
+            raise ValueError
+        config = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
+        servers = config.get("mcpServers") if isinstance(config, dict) else None
+        if not isinstance(servers, dict) or not servers:
+            raise ValueError
+    except (ValueError, OSError, RecursionError):
+        report("SF-MCP-001", "Invalid MCP document",
+               "Provide a small UTF-8 JSON object with a nonempty mcpServers map")
+        return findings
+
+    for index, (name, server) in enumerate(servers.items(), 1):
+        prefix = "Server #%d: " % index
+        if not name.strip() or not isinstance(server, dict):
+            report("SF-MCP-001", "Invalid server entry", "Use a named server object")
+            continue
+        if has_mcp_secret(server):
+            report("SF-MCP-006", "Possible embedded credential",
+                   "Remove and rotate literal credentials; use environment references")
+        if not valid_mcp_transport(server):
+            report("SF-MCP-002", "Invalid transport or endpoint",
+                   "Use stdio with command or HTTP/SSE with url")
+        tools = server.get("tools")
+        if not isinstance(tools, dict) or not tools or any(
+                not key.strip() or "*" in key for key in tools):
+            report("SF-MCP-002", "Invalid tool declarations",
+                   "List individual tool names with permission maps")
+            continue
+        check_mcp_permissions(server, report)
+    return findings
+
+
 def validate_skill(skill_dir):
     findings = []
     if not os.path.isdir(skill_dir):
@@ -313,8 +451,8 @@ def main(argv=None):
     parser.add_argument("--version", action="version",
                         version="skillforge %s" % __version__)
     sub = parser.add_subparsers(dest="command")
-    val = sub.add_parser("validate", help="Validate one or more skill folders")
-    val.add_argument("paths", nargs="+", help="Skill folder(s) containing SKILL.md")
+    val = sub.add_parser("validate", help="Validate skill folders or MCP JSON files")
+    val.add_argument("paths", nargs="+", help="Skill folders or MCP JSON files")
     val.add_argument("--format", choices=["text", "json"], default="text",
                      help="Output format (default: text; json for CI tooling)")
     val.add_argument("--strict", action="store_true",
@@ -327,7 +465,8 @@ def main(argv=None):
     if args.command != "validate":
         parser.print_help()
         return 2
-    results = [(p, validate_skill(p)) for p in args.paths]
+    results = [(p, validate_mcp(p) if p.endswith(".json") and not os.path.isdir(p)
+                else validate_skill(p)) for p in args.paths]
     total_errors = sum(1 for _, fs in results for f in fs if f.severity == "error")
     total_warnings = sum(1 for _, fs in results for f in fs if f.severity == "warning")
     if args.format == "json":

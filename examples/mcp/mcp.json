@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "catalog": {
+      "transport": "streamable-http",
+      "url": "https://catalog.example.org/mcp",
+      "headers": {"Authorization": "Bearer ${CATALOG_TOKEN}"},
+      "permissions": {"filesystem": "none", "network": "read", "shell": "none"},
+      "tools": {
+        "lookup": {"network": "read"},
+        "list_categories": {"network": "read"}
+      }
+    }
+  }
+}

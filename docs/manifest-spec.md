@@ -69,3 +69,38 @@ the field rules above; and every text file in the folder is scanned for
 prompt-injection phrases, destructive commands, embedded secrets and
 exfiltration patterns. Registry submissions must include a manifest; validating
 a standalone skill without one produces a warning, not an error.
+
+## MCP server profile
+
+Pass a JSON file directly to review an MCP configuration. Skill folders still
+use the schema above. The [example](../examples/mcp/mcp.json) is a review
+document. A client may require removing the extra declarations before use.
+
+```bash
+python3 tools/skillforge_validate.py validate examples/mcp/mcp.json --strict --format json
+```
+
+Use a nonempty `mcpServers` object keyed by server name. For each server declare:
+
+- `transport` (or `type`) with `stdio` and a nonempty `command`, or `http`,
+  `streamable-http` or `sse` with an HTTP(S) `url`. Optional `args` is a list
+  of strings. Optional `env` and `headers` map names to strings.
+- `permissions` with all three capabilities. Filesystem and network levels
+  increase from `none` to `read` to `write`. Shell levels are `none` and `run`.
+  These describe tool actions, separate from launching the server.
+- `tools` maps each explicit tool name to its required permissions. Omitted
+  capabilities default to `none`. For example, `{"lookup":{"network":"read"}}`
+  needs network read access. Wildcard declarations are rejected.
+
+Malformed documents, including duplicate keys, fail SF-MCP-001. SF-MCP-002
+checks transport and tool declarations. SF-MCP-003 checks permission maps.
+SF-MCP-004 rejects tools exceeding server access. SF-MCP-005 warns if the
+server grants more than any tool requires (an error under `--strict`).
+
+SF-MCP-006 flags common credential literals in environment entries, headers,
+URL parameters, password-bearing URLs and named command arguments, plus known
+token patterns. Use references like `${CATALOG_TOKEN}` where the client supports
+them. Diagnostics use server positions in file order and omit field values.
+This is a heuristic review of declared access. It cannot verify actual tool
+behavior or catch every secret. The validator never starts servers, connects
+to endpoints or resolves environment variables.
